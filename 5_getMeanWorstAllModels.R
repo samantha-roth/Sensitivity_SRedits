@@ -65,3 +65,9 @@ for(j in 1:ncol(text_SACSMA10)){
 }
 
 save(text_meanWorstAllMod,file="./Ranking_Data/text_meanWorstAllMod")
+
+load("./Ranking_Data/text_meanWorstAllMod")
+
+#check if there are any that are NEVER worst
+
+

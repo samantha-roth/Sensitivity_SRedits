@@ -65,3 +65,5 @@ for(j in 1:ncol(text_SACSMA10)){
 }
 
 save(text_meanBestAllMod,file="./Ranking_Data/text_meanBestAllMod")
+
+load("./Ranking_Data/text_meanBestAllMod")

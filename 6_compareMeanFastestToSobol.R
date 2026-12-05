@@ -35,7 +35,7 @@ textMat_SobolEnough<- matrix(NA, nrow= length(tested_D), ncol= length(eval_time_
 for(i in 1:nrow(textMat_SobolEnough)){
   for(j in 1:ncol(textMat_SobolEnough)){
     
-    if(SobolMinusBest_hrs[i,j]<24) textMat_SobolEnough[i,j]<- "yes"
+    if(SobolMinusBest_hrs[i,j]<48) textMat_SobolEnough[i,j]<- "yes"
     
     if(i==nrow(textMat_SobolEnough)){
       if(is.na(bestFor30D[j])) textMat_SobolEnough[i,j]<- NA
@@ -56,7 +56,7 @@ textMat_SobolMaxEnough<- matrix(NA, nrow= length(tested_D), ncol= length(eval_ti
 for(i in 1:nrow(textMat_SobolMaxEnough)){
   for(j in 1:ncol(textMat_SobolMaxEnough)){
     
-    if(SobolMinusBest_hrs[i,j]<24) textMat_SobolMaxEnough[i,j]<- "yes"
+    if(SobolMinusBest_hrs[i,j]<48) textMat_SobolMaxEnough[i,j]<- "yes"
     
     if(i==nrow(textMat_SobolMaxEnough)){
       if(is.na(bestFor30D[j])) textMat_SobolMaxEnough[i,j]<- NA

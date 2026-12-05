@@ -121,3 +121,5 @@ save(Mean_Time_Kriging,Min_Time_Kriging,Max_Time_Kriging,Var_Time_Kriging,
 save(Mean_Time_AKMCS,Min_Time_AKMCS,Max_Time_AKMCS,Var_Time_AKMCS,
      file=paste0("./Ranking_Data/Summary_Time_AKMCS"))
 
+
+
