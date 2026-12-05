@@ -55,7 +55,7 @@ Scripts marked with (NE) next to them are not essential to run to reproduce publ
     * Run `5_howLongTilNoFinish.R` (NE) to check the amount of compute time used when sensitivity analysis was never finished due to computational constraints.
     * Run scripts starting with the following in the following order:`5_computeTotalTimes` then `5_computeTimeStats`.
     * Run `5_bestFor30D.R` to identify a fastest approach if possible when there are 30 parameters and results don't always finish for the G function.
-    * After that, you can run scripts starting with `5_getMeanBestAcrossSeeds` and `5_getMeanWorstAcrossSeeds` (NE).
+    * After that, you can run scripts starting with `5_getMeanBestAcrossSeeds` and `5_getMeanWorstAcrossSeeds`.
     * At this point, you can also run scripts starting with `5_getMaxWorstAcrossSeeds`
     * After running all of those, you can run `5_getMeanBestAllModels.R`, `5_getMeanWorstAllModels.R`, `5_getMaxWorstAllModels.R`, `5_getBiggestRangeAllSeedsAllModels.R`, `5_getSmallestRangeAllSeedsAllModels.R` (NE), and `getBestAllSeedsAndModels.R` (NE).
     * You do not need to wait until after running scripts that start with `5_computeTotalTimes` to run scripts starting with `5_getRankings`.
@@ -65,14 +65,17 @@ Scripts marked with (NE) next to them are not essential to run to reproduce publ
     * Scripts starting with `6_compareMeanFastestToSobol` compare how much time is needed on average by the mean fastest approach to both the mean and max standard Sobol' times.
     * `6_whereSobolEnoughAllModels.R` identifies for which combinations of model run time and number of parameters, Sobol' is fast enough for computer models considered.
     * `6_compareRhosAcrossModels.R` and `6_compareRhosAcrossModels_0.05.R` (NE) compare how well the rankings produced by each of the emulation-based approaches match the rankings given by standard Sobol'.
+    * `6_RecMaxTimescaleNew.R` calculates the maximum amount of time needed by the recommended approach and converts it to a common timescale (i.e. days, weeks, months). `6_RecMeanTimescaleNew.R` does the same thing with the mean amount of time needed by the recommended approach.
 
 4. Scripts starting with 7_ generate plots to compare sensitivity analysis approaches.
-    * `7_Fig2_MeanBests.R` produces Figure 2 in the manuscript which shows for what model run times and numbers of model runs there is a fastest approach across all models.
-    * Scripts starting with `7_Fig3` produce parts a, b, and c of Figure 3 in the manuscript. `7_Fig3a_G_Mean.R` produces part a; `7_Fig3b_Poly_Mean.R` produces part b, and `7_Fig3c_Hymod_SACSMA10_Mean.R` produces part c. These figures show how much time using the fastest approach saves on average compared to the slowest approach for each model.
-    * `7_Fig4_BiggestRangeTextMat.R` produces Figure 4 in the manuscript which shows which approach has the most variable computational needs across all models and seeds.
-    * `7_Fig5_SobolEnough.R` produces Figure 5 in the manuscript which shows whether standard Sobol' is fast enough to justify not using an emulation-based approach.
+    * Figure 2: `7_Fig2_MeanBests.R` produces Figure 2 in the manuscript which shows for what model run times and numbers of model runs there is a fastest approach across all models.
+    * Figure 3: Scripts starting with `7_SamFig_MaxWorst` produce parts a, b, and c of Figure 3. `7_SamFig_MaxWorst_Gfunc.R` produces part a;  `7_SamFig_MaxWorst_Poly.R` produces part b, and `7_SamFig_MaxWorst_HymodSACSMA10.R` produces part c. These figures show which approach has the slowest maximum computational time across all random seeds for each computer model.
+    * Figure 4: `7_SamFig_SobolEnough.R` produces Figure 4 in the manuscript which shows whether standard Sobol' is fast enough to justify not using an emulation-based approach.
+    * Figure 5: `7_SamFig_Rec3.R` produces the Figure 5 in the manuscript. This figure communicates which approach or approaches we recommend (or do not recommend) and whether Sobol' sensivity analysis may take over a month even using the recommended approach.
     * `7_GraphicalAbstract_Recommendations.R` produces the figure in the graphical abstract showing which approach we recommend.
-    * Scripts starting with `7_FigSupplement` produce parts a, b, and c of the figure in the supplementary material which shows how long Sobol' sensitivity analysis takes using the fastest approach for (a) the G function, (b) the polynomial, (c) Hymod, and (c) SACSMA.
+    * Figure S3 (supplementary material): Scripts starting with `7_Fig3` produce parts a, b, and c of Figure S3. `7_Fig3a_G_Mean.R` produces part a; `7_Fig3b_Poly_Mean.R` produces part b, and `7_Fig3c_Hymod_SACSMA10_Mean.R` produces part c. These figures show how much time using the fastest approach saves on average compared to the slowest approach for each model.
+    * Figure S4 (supplementary material): `7_Fig4_BiggestRangeTextMat.R` produces Figure S4 which shows which approach has the most variable computational needs across all models and seeds.
+    * Scripts starting with `7_FigSupplement` produce parts a, b, and c of a figure that used to be in the supplementary material which shows how long Sobol' sensitivity analysis takes using the fastest approach for (a) the G function, (b) the polynomial, (c) Hymod, and (c) SACSMA.
 
 *Scripts to run for additional checks*
 1. decomposeTotalTimes.R analyzes what steps of sensitivity analysis take longest and shortest for each method and how the time needed for different steps varies between methods.
